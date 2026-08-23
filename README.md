@@ -6,6 +6,10 @@
 [![Ollama](https://img.shields.io/badge/Ollama-Llama_3.2-white.svg?logo=ollama&logoColor=black)](https://ollama.com/)
 [![Web Speech API](https://img.shields.io/badge/API-Web_Speech-yellow.svg)]()
 
+<p align="center">
+  <img src="./docs/dashboard-preview.png" alt="VoiceCart Dashboard UI" width="800"/>
+</p>
+
 VoiceCart is an industry-grade, voice-activated smart shopping list manager. It features a premium 2-panel dashboard UI that allows you to seamlessly add, remove, and manage items using natural language voice commands.
 
 ## ✨ Features
