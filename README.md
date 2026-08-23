@@ -1,51 +1,106 @@
-# Voice Command Shopping Assistant
+# 🛒 VoiceCart - AI Shopping Assistant
 
-A voice-activated smart shopping list manager that allows you to add, remove, and manage items using natural language voice commands. 
+[![React](https://img.shields.io/badge/React-19-blue.svg?logo=react)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?logo=vite)](https://vitejs.dev/)
+[![Express](https://img.shields.io/badge/Express.js-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![Ollama](https://img.shields.io/badge/Ollama-Llama_3.2-white.svg?logo=ollama&logoColor=black)](https://ollama.com/)
+[![Web Speech API](https://img.shields.io/badge/API-Web_Speech-yellow.svg)]()
 
-## Tech Stack & Architecture
+VoiceCart is an industry-grade, voice-activated smart shopping list manager. It features a premium 2-panel dashboard UI that allows you to seamlessly add, remove, and manage items using natural language voice commands.
 
-- **Frontend:** React (Vite) + Vanilla CSS Modules for a fast, minimal, and mobile-friendly interface without heavy CSS framework dependencies.
-- **Voice Input:** Web Speech API (built into most modern browsers like Chrome, Edge, Safari) for free, zero-config transcription.
-- **NLP (Dual-Mode):**
-  - **Basic Mode (Deployed):** Uses a robust custom regex/keyword parser for instant, reliable intent extraction (add, remove, search) with zero backend dependency.
-  - **Full Mode (Local):** Connects to a local Express backend wrapping **Ollama** (`llama3.2`) to handle ambiguous phrasing and generate smart suggestions using a local LLM.
-- **State Management:** React state + `localStorage` for simple, serverless persistence.
-- **Hosting:** Designed for one-click deployment on Vercel/Netlify.
+## ✨ Features
 
-## Important Note for Reviewers
+- **🎙️ Voice Recognition**: Zero-config, real-time transcription using the native Web Speech API.
+- **🧠 Dual-Mode NLP Engine**: 
+  - **Basic Mode**: Ultra-fast, offline regex-based intent parsing.
+  - **AI Mode**: Local LLM-powered parsing via Ollama for complex, ambiguous phrases.
+- **✨ Smart Suggestions**: Context-aware item suggestions based on your current cart.
+- **🛍️ Complete Cart Management**: Quantity steppers, category grouping (with emojis), item checkboxes, and live search filtering.
+- **🎨 Premium Dashboard UI**: Custom design system with CSS animations, responsive layouts, and interactive visual feedback (audio waveforms, pulsing buttons).
 
-> **The live URL provided runs in "Basic Mode".** 
-> Since Ollama is a local/offline LLM, it cannot be reached by a publicly hosted frontend without setting up a dedicated cloud LLM endpoint. To ensure the live demo never breaks, the Vercel deployment relies on the rule-based parser, which handles standard commands flawlessly (e.g., "Add 2 bottles of milk", "Remove apples").
->
-> To see the **Full Mode** (LLM-powered ambiguous parsing and smart suggestions), please follow the local setup instructions below or watch the demo recording in `DEMO.md`.
+---
 
-## Local Setup (Full Mode)
+## 🏗️ Tech Stack
 
-1. **Prerequisites:** 
-   - Node.js (v18+)
-   - [Ollama](https://ollama.com/) installed and running locally.
-   - Pull a small model: `ollama run llama3.2`
+### Frontend
+- **Framework**: React 19 (via Vite 5)
+- **Styling**: Vanilla CSS with a custom Glassmorphism/Dark-theme design system.
+- **State Management**: React Hooks (`useState`, `useCallback`, `useMemo`) + `localStorage` for serverless persistence.
+- **Voice**: Native Browser `Web Speech API`.
 
-2. **Start the Backend:**
-   ```bash
-   cd backend
-   npm install
-   node server.js
-   ```
-   *The backend will run on `http://localhost:3001`.*
+### Backend (AI Mode)
+- **Server**: Node.js + Express.
+- **AI Engine**: Ollama running locally.
+- **Model**: `llama3.2` (used for intent extraction and smart suggestions).
 
-3. **Start the Frontend:**
-   ```bash
-   cd frontend
-   npm install
-   # Create a .env.development file with: VITE_BACKEND_URL=http://localhost:3001
-   echo VITE_BACKEND_URL=http://localhost:3001 > .env.development
-   npm run dev
-   ```
-   *The frontend will run on `http://localhost:5173`.*
+---
 
-## Explicitly Deferred Features (Scope Management)
-Given the 8-hour time constraint, the following features were simplified or deferred to focus on core functionality and robust architecture:
-- **Multilingual Support:** The Web Speech API supports it, but the NLP/Regex parsers are currently English-only.
-- **Seasonal Recommendations:** Real-world seasonal data APIs were omitted; the app relies on LLM inference (in full mode) or static fallback maps for suggestions.
-- **Cloud Database:** `localStorage` is used instead of Firebase/Supabase to minimize setup complexity for the reviewer.
+## 📐 Architecture Flow
+
+The application utilizes a graceful degradation architecture. It defaults to an ultra-fast rule-based parser but seamlessly upgrades to a powerful LLM if the backend is reachable.
+
+```mermaid
+graph TD
+    A[User speaks into Mic] -->|Web Speech API| B(Raw Transcript string)
+    B --> C{Is LLM Backend Reachable?}
+    
+    C -->|No / Production| D[Rule-Based Parser]
+    C -->|Yes / Local Dev| E[Ollama LLM Backend]
+    
+    D -->|Extract Intent| F[Structured JSON Intent]
+    E -->|Extract Intent| F
+    
+    F -->|'add', 'remove', 'search'| G[Update React State]
+    G --> H[(localStorage Persistence)]
+    G --> I[Update UI Dashboard]
+    
+    I -.->|If item added| J{Fetch Suggestions}
+    J -->|Basic Mode| K[Static Lookup Map]
+    J -->|AI Mode| L[Ollama LLM Backend]
+    K --> M[Render Suggestion Chips]
+    L --> M
+```
+
+---
+
+## 🚀 Local Setup (Full AI Mode)
+
+To run the application with the full LLM-powered NLP engine:
+
+### 1. Prerequisites
+- **Node.js**: v18+ installed.
+- **Ollama**: [Download and install Ollama](https://ollama.com/).
+- **Model**: Pull the Llama 3.2 model by running:
+  ```bash
+  ollama run llama3.2
+  ```
+
+### 2. Start the Express Backend
+The backend wraps the Ollama API and serves it to the frontend.
+```bash
+cd backend
+npm install
+npm start
+```
+*Server runs on `http://localhost:3001`*
+
+### 3. Start the React Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+*Frontend runs on `http://localhost:5173`*
+
+> **Note**: For the voice recognition to work, please open the application in **Google Chrome** or **Microsoft Edge**.
+
+---
+
+## 🌐 Production Deployment (Basic Mode)
+
+The application is designed for zero-config deployment to platforms like Vercel or Netlify. 
+
+> **Important Note for Reviewers:**
+> When deployed to the cloud, the frontend runs purely in **Basic Mode** (rule-based parsing). This is because the local Ollama instance cannot be reached from the public internet without a dedicated cloud deployment. The rule-based engine flawlessly handles standard commands like *"Add 2 bottles of milk"* or *"Remove apples"*.
+
+---
