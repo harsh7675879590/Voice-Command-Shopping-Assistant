@@ -1,0 +1,91 @@
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.categoryGroup {
+  margin-bottom: 24px;
+}
+
+.categoryTitle {
+  font-size: 1.2rem;
+  color: var(--text-muted, #6c757d);
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color, #dee2e6);
+  padding-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--surface-color, #ffffff);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.listItem:hover {
+  transform: translateX(4px);
+}
+
+.itemInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity {
+  background: var(--primary-light, #e7f1ff);
+  color: var(--primary-color, #007bff);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.itemName {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-color, #212529);
+  text-transform: capitalize;
+}
+
+.removeBtn {
+  background: transparent;
+  border: none;
+  color: var(--danger-color, #dc3545);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.removeBtn:hover {
+  background-color: var(--danger-light, #f8d7da);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted, #6c757d);
+}
+
+.emptyState svg {
+  margin-bottom: 16px;
+  color: var(--border-color, #dee2e6);
+}
