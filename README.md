@@ -84,7 +84,26 @@ npm run dev
 
 ## 🌐 Production Deployment (Basic Mode)
 
-The application is designed for zero-config deployment to platforms like Vercel or Netlify. 
+The frontend is a static Vite build, which means it can be deployed to Vercel or Netlify in seconds.
+
+### Deploying to Vercel
+
+1. Install the Vercel CLI globally:
+   ```bash
+   npm i -g vercel
+   ```
+2. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+3. Run the deploy command and follow the default prompts:
+   ```bash
+   vercel
+   ```
+4. To deploy to production, run:
+   ```bash
+   vercel --prod
+   ```
 
 > **Important Note for Reviewers:**
 > When deployed to the cloud, the frontend runs purely in **Basic Mode** (rule-based parsing). This is because the local Ollama instance cannot be reached from the public internet without a dedicated cloud deployment. The rule-based engine flawlessly handles standard commands like *"Add 2 bottles of milk"* or *"Remove apples"*.
