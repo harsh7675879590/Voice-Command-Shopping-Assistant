@@ -6,6 +6,8 @@
 [![Ollama](https://img.shields.io/badge/Ollama-Llama_3.2-white.svg?logo=ollama&logoColor=black)](https://ollama.com/)
 [![Web Speech API](https://img.shields.io/badge/API-Web_Speech-yellow.svg)]()
 
+### 🌐 Live Demo: [voice-command-shopping-assistance.vercel.app](https://voice-command-shopping-assistance.vercel.app/)
+
 <p align="center">
   <img src="./docs/dashboard.png" alt="VoiceCart Dashboard UI" width="800"/>
 </p>

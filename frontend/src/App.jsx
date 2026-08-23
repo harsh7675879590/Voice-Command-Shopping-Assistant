@@ -153,9 +153,16 @@ function App() {
 
   if (!hasSupport) {
     return (
-      <div className="va-no-support" style={{ padding: 40, textAlign: 'center' }}>
-        <h1>🛒 Voice Cart</h1>
-        <p>Your browser doesn't support the Web Speech API. Please open in <strong>Google Chrome</strong>.</p>
+      <div className="va-app" data-theme={theme} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+        <div style={{ maxWidth: 400, textAlign: 'center', background: 'var(--surface)', padding: '40px 32px', borderRadius: 'var(--radius)', border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}>
+          <div style={{ fontSize: 48, marginBottom: 16 }}>🌐</div>
+          <h1 style={{ fontFamily: 'var(--font-display)', margin: '0 0 12px', fontSize: 24, color: 'var(--ink)' }}>Browser Not Supported</h1>
+          <p style={{ color: 'var(--muted)', fontSize: 15, lineHeight: 1.5, margin: 0 }}>
+            Voice Cart relies on the native Web Speech API, which is currently disabled or unsupported in your browser. 
+            <br/><br/>
+            For the best experience, please open this app in <strong>Google Chrome</strong> or <strong>Safari</strong>.
+          </p>
+        </div>
       </div>
     );
   }
