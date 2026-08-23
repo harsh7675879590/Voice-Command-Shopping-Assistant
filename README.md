@@ -43,27 +43,9 @@ VoiceCart is an industry-grade, voice-activated smart shopping list manager. It 
 
 The application utilizes a graceful degradation architecture. It defaults to an ultra-fast rule-based parser but seamlessly upgrades to a powerful LLM if the backend is reachable.
 
-```mermaid
-graph TD
-    A[User speaks into Mic] -->|Web Speech API| B(Raw Transcript string)
-    B --> C{Is LLM Backend Reachable?}
-    
-    C -->|No / Production| D[Rule-Based Parser]
-    C -->|Yes / Local Dev| E[Ollama LLM Backend]
-    
-    D -->|Extract Intent| F[Structured JSON Intent]
-    E -->|Extract Intent| F
-    
-    F -->|'add', 'remove', 'search'| G[Update React State]
-    G --> H[(localStorage Persistence)]
-    G --> I[Update UI Dashboard]
-    
-    I -.->|If item added| J{Fetch Suggestions}
-    J -->|Basic Mode| K[Static Lookup Map]
-    J -->|AI Mode| L[Ollama LLM Backend]
-    K --> M[Render Suggestion Chips]
-    L --> M
-```
+<p align="center">
+  <img src="./docs/architecture.png" alt="Architecture Diagram" width="800"/>
+</p>
 
 ---
 
